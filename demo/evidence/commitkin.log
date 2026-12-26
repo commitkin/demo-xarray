@@ -1,0 +1,117 @@
+Commitkin production comparison | selected Actions output
+https://github.com/commitkin/demo-pandas-structured-index/pull/1/checks?check_run_id=160393534965
+Commitkin App 2043789 | check 160393534965 | regression / candidate_failed
+Run 01a2b002-5622-762e-8c82-666be54acf68 | execution 01a2b002-5627-7aa4-a648-1649c1f2154d
+https://github.com/commitkin/demo-xarray/actions/runs/51878958151
+Producer commitkin/demo-pandas-structured-index
+Base 218f59ccd175df1ba116ce081d930e999d5b4cd4
+PR head 20a0b01bd87be0136985330cd1bec723fe58ed2a
+Proposed merge 306f1acc317e8172b150bd9360b5e1dd4161c311
+Consumer commitkin/demo-xarray at 3f570194a918f9ef0bbdb258514a002cf9b9310e
+Hashed requirements.txt | pandas 3.1.0 replaced with the built wheel | linux/amd64
+python -m pytest xarray/tests/test_dataarray.py::TestDataArray::test_struct_array_dims
+One attempt per side. No retries. Setup chatter and Actions timestamps omitted.
+
+Base
+  Created wheel for pandas: filename=pandas-3.2.0.dev0+g4ad60042753e-cp313-cp313-linux_x86_64.whl size=12906824 sha256=7744b88fd82a9c7bc19645edfe29c1a4dbd7a26eeecd09ca5b6031c53bc9f6e0
+      Successfully uninstalled pandas-3.1.0
+Successfully installed pandas-3.2.0.dev0+g4ad60042753e
+
+pandas 3.2.0.dev0+g4ad60042753e 4ad60042753e96e3917e51b6a8d3bfaf679f9253 /tmp/commitkin-venv/lib/python3.13/site-packages/pandas/__init__.py sha256 7744b88fd82a9c7bc19645edfe29c1a4dbd7a26eeecd09ca5b6031c53bc9f6e0
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "7744b88fd82a9c7bc19645edfe29c1a4dbd7a26eeecd09ca5b6031c53bc9f6e0", "artifact": "7744b88fd82a9c7bc19645edfe29c1a4dbd7a26eeecd09ca5b6031c53bc9f6e0", "dependencies": "101c5757a8bacb4d978a9cbbc13d9d9b0c484ef5b3972ab64982b381b031dc98"}
+COMMITKIN_TEST_START
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/commitkin-demo-xarray-3f57019
+configfile: pyproject.toml
+plugins: mypy-plugins-4.1.0, hypothesis-6.179.0, cov-7.1.0, xdist-3.9.0, timeout-2.4.0, asyncio-1.5.0, env-1.11.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+xarray/tests/test_dataarray.py .                                         [100%]
+
+============================== 1 passed in 0.63s ===============================
+COMMITKIN_RESULTS {"passed": 1, "failures": []}
+
+Proposed merge
+  Created wheel for pandas: filename=pandas-3.2.0.dev0+g5b30baccb8b8-cp313-cp313-linux_x86_64.whl size=12909008 sha256=95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e
+      Successfully uninstalled pandas-3.1.0
+Successfully installed pandas-3.2.0.dev0+g5b30baccb8b8
+
+pandas 3.2.0.dev0+g5b30baccb8b8 5b30baccb8b88313516f3ac37ba6d94a12032d27 /tmp/commitkin-venv/lib/python3.13/site-packages/pandas/__init__.py sha256 95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e", "artifact": "95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e", "dependencies": "101c5757a8bacb4d978a9cbbc13d9d9b0c484ef5b3972ab64982b381b031dc98"}
+COMMITKIN_TEST_START
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/commitkin-demo-xarray-3f57019
+configfile: pyproject.toml
+plugins: mypy-plugins-4.1.0, hypothesis-6.179.0, cov-7.1.0, xdist-3.9.0, timeout-2.4.0, asyncio-1.5.0, env-1.11.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+xarray/tests/test_dataarray.py F                                         [100%]
+
+=================================== FAILURES ===================================
+_____________________ TestDataArray.test_struct_array_dims _____________________
+
+self = <xarray.tests.test_dataarray.TestDataArray object at 0x7fe87873d040>
+
+    def test_struct_array_dims(self) -> None:
+        """Test subtraction of two DataArrays when a dimension is a structured array."""
+        # GH837, GH861
+        # checking array subtraction when dims are the same
+        p_data = np.array(
+            [("Abe", 180), ("Stacy", 150), ("Dick", 200)],
+            dtype=[("name", "|S256"), ("height", object)],
+        )
+>       weights_0 = DataArray(
+            [80, 56, 120], dims=["participant"], coords={"participant": p_data}
+        )
+
+/work/commitkin-demo-xarray-3f57019/xarray/tests/test_dataarray.py:216:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+/work/commitkin-demo-xarray-3f57019/xarray/core/dataarray.py:486: in __init__
+    coords, dims = _infer_coords_and_dims(data.shape, coords, dims)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/commitkin-demo-xarray-3f57019/xarray/core/dataarray.py:194: in _infer_coords_and_dims
+    new_coords[k] = new_coords[k].to_index_variable()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/commitkin-demo-xarray-3f57019/xarray/core/variable.py:789: in to_index_variable
+    return IndexVariable(
+/work/commitkin-demo-xarray-3f57019/xarray/core/variable.py:3092: in __init__
+    self._data = PandasIndexingAdapter(self._data)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/commitkin-demo-xarray-3f57019/xarray/core/indexing.py:1998: in __init__
+    self.array = safe_cast_to_index(array)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+/work/commitkin-demo-xarray-3f57019/xarray/core/indexes.py:549: in safe_cast_to_index
+    index = pd.Index(values, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/commitkin-venv/lib/python3.13/site-packages/pandas/core/indexes/base.py:538: in __new__
+    warn_compound_dtype()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    def warn_compound_dtype() -> None:
+        """
+        Deprecate holding an ndarray with a compound (structured) dtype, GH#49388.
+        """
+>       warnings.warn(
+            "Constructing a pandas object from an ndarray with a compound "
+            "(structured) dtype is deprecated and will raise in a future version. "
+            "Use pd.DataFrame(arr) for one column per field, or arr.astype(object) "
+            "for tuples.",
+            Pandas4Warning,
+            stacklevel=find_stack_level(),
+        )
+E       pandas.errors.Pandas4Warning: Constructing a pandas object from an ndarray with a compound (structured) dtype is deprecated and will raise in a future version. Use pd.DataFrame(arr) for one column per field, or arr.astype(object) for tuples.
+
+/tmp/commitkin-venv/lib/python3.13/site-packages/pandas/core/construction.py:587: Pandas4Warning
+=========================== short test summary info ============================
+FAILED xarray/tests/test_dataarray.py::TestDataArray::test_struct_array_dims - pandas.errors.Pandas4Warning: Constructing a pandas object from an ndarray with a compound (structured) dtype is deprecated and will raise in a future version. Use pd.DataFrame(arr) for one column per field, or arr.astype(object) for tuples.
+============================== 1 failed in 1.07s ===============================
+COMMITKIN_RESULTS {"passed": 0, "failures": ["xarray/tests/test_dataarray.py::TestDataArray::test_struct_array_dims call pandas.errors.Pandas4Warning: Constructing a pandas object from an ndarray with a compound (structured) dtype is deprecated and will raise in a future version. Use pd.DataFrame(arr) for one column per field, or arr.astype(object) for tuples."]}
+
+Hosted failure fingerprint
+xarray/tests/test_dataarray.py::TestDataArray::test_struct_array_dims call pandas.errors.Pandas4Warning: Constructing a pandas object from an ndarray with a compound (structured) dtype is deprecated and will raise in a future version. Use pd.DataFrame(arr) for one column per field, or arr.astype(object) for tuples. [daf9598b9f2cd106f5fc59ed6f08c8832bc2594b8c50bc031bca75db275029bb]

@@ -1,0 +1,29 @@
+Separate local Docker control | linux/amd64 | network disabled
+commitkin/demo-xarray at 3f570194a918f9ef0bbdb258514a002cf9b9310e
+Only the three additions to xarray/core/indexes.py from https://github.com/pydata/xarray/pull/11825
+Patch SHA-256 163dce34d0c23ed9fca0d16c218901effbc68515abf44a354192b6dff4fac1e1
+Original pytest configuration, warning filters and test file unchanged.
+Reused the locally built candidate pandas wheel for 5b30baccb8b88313516f3ac37ba6d94a12032d27.
+Its SHA-256 and the unrelated dependency fingerprint match production run 01a2b002-5622-762e-8c82-666be54acf68.
+python -m pytest xarray/tests/test_dataarray.py::TestDataArray::test_struct_array_dims
+Fresh virtual environment. Setup output abbreviated.
+      Successfully uninstalled pandas-3.1.0
+Successfully installed pandas-3.2.0.dev0+g5b30baccb8b8
+
+pandas 3.2.0.dev0+g5b30baccb8b8 5b30baccb8b88313516f3ac37ba6d94a12032d27 /tmp/commitkin-venv/lib/python3.13/site-packages/pandas/__init__.py sha256 95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e", "artifact": "95245977f6af6c92ee43186092e15387e5627a776f75c904c03c0c1b18000f5e", "dependencies": "101c5757a8bacb4d978a9cbbc13d9d9b0c484ef5b3972ab64982b381b031dc98"}
+COMMITKIN_TEST_START
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /work/commitkin-demo-xarray-3f57019
+configfile: pyproject.toml
+plugins: timeout-2.4.0, mypy-plugins-4.1.0, cov-7.1.0, asyncio-1.5.0, xdist-3.9.0, hypothesis-6.179.0, env-1.11.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 1 item
+
+xarray/tests/test_dataarray.py .                                         [100%]
+
+============================== 1 passed in 0.52s ===============================
+COMMITKIN_RESULTS {"passed": 1, "failures": []}
+exit=0
