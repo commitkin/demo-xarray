@@ -481,3 +481,7 @@ SLEP = "SLEP"
 
 [tool.typos.type.jupyter]
 extend-ignore-re = ["\"id\": \".*\""]
+
+# Run this source checkout directly. Do not install a second xarray copy.
+[tool.uv]
+package = false
